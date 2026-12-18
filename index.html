@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sankalpa — Sacred Hindu Poojas, Vedic History &amp; Home Booking</title>
+  <meta name="description" content="Explore authentic Hindu poojas, discover their Vedic and Puranic historical origins, review ritual steps and samagri checklists, and book a verified Pandit to perform the pooja at home." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Sankalpa Home">
+        <span class="brand-mark" aria-hidden="true">ॐ</span>
+        <span class="brand-text">
+          <span class="brand-name">Sankalpa</span>
+          <span class="brand-sub">Sacred Home Poojas</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#catalog" class="nav-link">Pooja Showcase</a>
+        <a href="#how-it-works" class="nav-link">Heritage &amp; Vidhi</a>
+        <button type="button" class="nav-link nav-btn" id="openBookingsNavBtn">
+          My Bookings
+          <span class="badge-count" id="bookingsCountBadge">0</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="headerBookBtn">
+          Book Home Pooja
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Vedic &amp; Puranic Living Traditions</span>
+          <h1>Sacred Hindu Poojas, Rooted in Living History</h1>
+          <p class="hero-lead">
+            Discover the scriptural lineage, historical evolution, and step-by-step Vidhi behind timeless Hindu rituals—and book learned Vedic Pandits to perform them in the serenity of your home.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#catalog" class="btn btn-primary">Explore Sacred Poojas</a>
+            <button type="button" class="btn btn-secondary" id="heroBookBtn">Book a Pooja at Home</button>
+          </div>
+          <dl class="hero-pillars">
+            <div>
+              <dt>Scriptural Citations</dt>
+              <dd>Rigveda, Yajurveda &amp; Puranic sources</dd>
+            </div>
+            <div>
+              <dt>Complete Samagri Guide</dt>
+              <dd>Priest-brought or home checklist</dd>
+            </div>
+            <div>
+              <dt>5 Regional Traditions</dt>
+              <dd>Smartha, North, Marathi, Bengali &amp; Gujarati</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="hero-visual">
+          <div class="artwork-frame">
+            <img src="./assets/images/hero-altar.jpg" alt="Traditional Hindu home pooja altar at dawn with brass diya, Kalash with mango leaves, marigold garlands, and sandalwood paste" />
+          </div>
+          <figcaption class="artwork-caption">
+            <span class="caption-tag">Grihya Sutra Tradition</span>
+            <span>Purna Kalasha &amp; Diparadhana prepared for household Sankalpa</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Pooja Showcase & Filter Bar -->
+    <section class="catalog-section" id="catalog">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Curated Sacred Catalog</span>
+            <h2>Explore Hindu Poojas &amp; Historical Origins</h2>
+          </div>
+          <p class="section-subtitle">
+            Select any pooja to read its scriptural history, cultural context, and ritual sequence, or reserve an auspicious Muhurat at home.
+          </p>
+        </div>
+
+        <div class="controls-bar" role="region" aria-label="Filter and search poojas">
+          <div class="search-wrap">
+            <label for="searchInput" class="sr-only">Search poojas, deities, or scriptures</label>
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search pooja, deity, or text (e.g. Skanda Purana, Vastu, Ganesha)..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="occasion-wrap">
+            <label for="occasionSelect" class="sr-only">Filter by occasion</label>
+            <select id="occasionSelect" aria-label="Filter by occasion">
+              <option value="All">All Occasions</option>
+              <option value="New Home">New Home &amp; Vastu</option>
+              <option value="Prosperity">Prosperity &amp; Gratitude</option>
+              <option value="Peace & Health">Peace &amp; Health</option>
+              <option value="Education">Education &amp; Arts</option>
+              <option value="New Venture">New Venture</option>
+              <option value="Family Milestone">Family Milestone</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="deity-pills" id="deityFilters" role="tablist" aria-label="Filter by deity or tradition">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <div class="results-meta">
+          <span id="resultsCount">Showing 8 sacred poojas</span>
+          <button type="button" class="text-link hidden" id="resetFiltersBtn">Reset filters</button>
+        </div>
+
+        <div class="pooja-grid" id="poojaGrid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <div class="empty-state hidden" id="emptyCatalogState">
+          <div class="empty-icon" aria-hidden="true">🪷</div>
+          <h3>No matching poojas found</h3>
+          <p>Try clearing a filter or searching by deity, occasion, or scriptural source.</p>
+          <button type="button" class="btn btn-secondary" id="emptyResetBtn">Show All Poojas</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Heritage & Home Process Section -->
+    <section class="heritage-section" id="how-it-works">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="eyebrow">From Ancient Manuscripts to Your Home Altar</span>
+          <h2>How Sankalpa Honors Tradition</h2>
+          <p class="section-subtitle">
+            Every household ritual carries millennia of philosophical meaning, astronomical timing, and community warmth.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="info-card">
+            <span class="step-num">01</span>
+            <h3>Explore Historical Lineage</h3>
+            <p>
+              Each pooja page documents the exact Vedic Samhitas, Grihya Sutras, and Puranic chapters behind the ceremony—helping families understand <em>why</em> every offering is made.
+            </p>
+          </article>
+          <article class="info-card">
+            <span class="step-num">02</span>
+            <h3>Choose Tradition &amp; Samagri</h3>
+            <p>
+              Select your regional Vedic lineage (South Indian Smartha, North Vedic, Marathi, Bengali, or Gujarati) and decide whether our Pandit brings the complete Samagri kit.
+            </p>
+          </article>
+          <article class="info-card">
+            <span class="step-num">03</span>
+            <h3>Perform at Home in Peace</h3>
+            <p>
+              Receive an itemized checklist ahead of your chosen Muhurat. Your Pandit arrives on time, guides the family Sankalpam, and performs the complete Vidhi with clarity.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">ॐ</span>
+          <span class="brand-text">
+            <span class="brand-name">Sankalpa</span>
+            <span class="brand-sub">Vedic Heritage &amp; Home Pooja Booking</span>
+          </span>
+        </div>
+        <p class="footer-note">
+          Preserving authentic Vedic, Agamic, and Puranic home rituals with transparent historical scholarship and verified Pandits.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="#catalog">Explore Poojas</a>
+        <a href="#how-it-works">Heritage &amp; Vidhi</a>
+        <button type="button" class="text-link" id="footerBookingsBtn">My Bookings</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Pooja Detail & Historical Facts Modal -->
+  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-shell modal-xl">
+      <button type="button" class="modal-close" id="closeDetailBtn" aria-label="Close pooja details">&times;</button>
+      <div class="detail-body" id="detailContent">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Home Pooja Booking Modal -->
+  <div class="modal-backdrop hidden" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+    <div class="modal-shell modal-lg">
+      <button type="button" class="modal-close" id="closeBookingBtn" aria-label="Close booking form">&times;</button>
+      <div class="booking-header">
+        <span class="eyebrow">At-Home Vedic Service</span>
+        <h2 id="bookingModalTitle">Book a Pooja at Home</h2>
+        <div class="stepper" id="bookingStepper" aria-label="Booking progress">
+          <div class="stepper-item active" data-step="1"><span>1</span> Pooja &amp; Tradition</div>
+          <div class="stepper-item" data-step="2"><span>2</span> Muhurat &amp; Home</div>
+          <div class="stepper-item" data-step="3"><span>3</span> Review &amp; Confirm</div>
+        </div>
+      </div>
+
+      <form id="bookingForm" novalidate>
+        <!-- Step 1 -->
+        <div class="booking-step" data-step="1">
+          <div class="form-grid">
+            <div class="form-field full">
+              <label for="bookPoojaSelect">Select Sacred Pooja <span class="req">*</span></label>
+              <select id="bookPoojaSelect" name="poojaId" required></select>
+            </div>
+
+            <div class="form-field full">
+              <label for="bookTraditionSelect">Preferred Vedic Tradition &amp; Language <span class="req">*</span></label>
+              <select id="bookTraditionSelect" name="traditionId" required></select>
+            </div>
+
+            <div class="form-field full">
+              <span class="field-label">Samagri (Ritual Items) Preference <span class="req">*</span></span>
+              <div class="radio-cards">
+                <label class="radio-card">
+                  <input type="radio" name="samagriMode" value="priest" checked />
+                  <div class="radio-card-body">
+                    <strong>Pandit Brings Complete Samagri</strong>
+                    <span>Includes Homa Kund, pure cow ghee, sacred herbs, kalash items &amp; flowers (<span id="samagriFeeLabel"></span>)</span>
+                  </div>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="samagriMode" value="home" />
+                  <div class="radio-card-body">
+                    <strong>I Will Arrange Samagri</strong>
+                    <span>Dakshina only — use our downloadable home checklist (No extra Samagri fee)</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="step-footer">
+            <div class="estimate-pill">
+              Estimated Dakshina: <strong id="step1Estimate">₹0</strong>
+            </div>
+            <button type="button" class="btn btn-primary" id="toStep2Btn">Continue to Muhurat &amp; Address</button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="booking-step hidden" data-step="2">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="bookDate">Preferred Date <span class="req">*</span></label>
+              <input type="date" id="bookDate" name="date" required />
+              <small class="field-hint" id="auspiciousHint"></small>
+            </div>
+
+            <div class="form-field">
+              <label for="bookPhone">Mobile / WhatsApp Number <span class="req">*</span></label>
+              <input type="tel" id="bookPhone" name="phone" placeholder="+91 98765 43210" required />
+            </div>
+
+            <div class="form-field full">
+              <span class="field-label">Auspicious Muhurat Window <span class="req">*</span></span>
+              <div class="muhurat-grid" id="muhuratOptions"></div>
+            </div>
+
+            <div class="form-field">
+              <label for="bookKarta">Karta (Host) Full Name <span class="req">*</span></label>
+              <input type="text" id="bookKarta" name="kartaName" placeholder="e.g., Arjun &amp; Meera Deshmukh" required />
+            </div>
+
+            <div class="form-field">
+              <label for="bookEmail">Email for Checklist &amp; Receipt <span class="req">*</span></label>
+              <input type="email" id="bookEmail" name="email" placeholder="family@example.com" required />
+            </div>
+
+            <div class="form-field full">
+              <label for="bookAddress">Home Street Address &amp; Apartment / Landmark <span class="req">*</span></label>
+              <input type="text" id="bookAddress" name="address" placeholder="Flat 402, Sandalwood Enclave, Indiranagar" required />
+            </div>
+
+            <div class="form-field">
+              <label for="bookCity">City &amp; PIN / Postal Code <span class="req">*</span></label>
+              <input type="text" id="bookCity" name="city" placeholder="Bengaluru — 560038" required />
+            </div>
+
+            <div class="form-field">
+              <label for="bookGotra">Gotra &amp; Janma Nakshatra (Optional)</label>
+              <input type="text" id="bookGotra" name="gotra" placeholder="e.g., Bharadwaja Gotra, Rohini" />
+            </div>
+
+            <div class="form-field full">
+              <label for="bookNotes">Family Sankalpa Names / Special Notes (Optional)</label>
+              <textarea id="bookNotes" name="notes" rows="2" placeholder="Names to include in Sankalpam, parking info, or home altar preferences..."></textarea>
+            </div>
+          </div>
+
+          <p class="form-error hidden" id="step2Error" role="alert"></p>
+
+          <div class="step-footer">
+            <button type="button" class="btn btn-secondary" id="backToStep1Btn">Back</button>
+            <button type="button" class="btn btn-primary" id="toStep3Btn">Review Booking</button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="booking-step hidden" data-step="3">
+          <div class="review-box" id="bookingReviewBox"></div>
+          <div class="step-footer">
+            <button type="button" class="btn btn-secondary" id="backToStep2Btn">Edit Details</button>
+            <button type="submit" class="btn btn-primary" id="confirmBookingBtn">Confirm Home Pooja Booking</button>
+          </div>
+        </div>
+
+        <!-- Step 4: Confirmed -->
+        <div class="booking-step hidden" data-step="4" id="bookingSuccessView"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- My Bookings Drawer Modal -->
+  <div class="modal-backdrop hidden" id="bookingsListModal" role="dialog" aria-modal="true" aria-labelledby="bookingsListTitle">
+    <div class="modal-shell modal-lg">
+      <button type="button" class="modal-close" id="closeBookingsListBtn" aria-label="Close my bookings">&times;</button>
+      <div class="bookings-modal-head">
+        <div>
+          <span class="eyebrow">Your Scheduled Rituals</span>
+          <h2 id="bookingsListTitle">My Home Pooja Bookings</h2>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="bookingsNewBtn">+ Book Another Pooja</button>
+      </div>
+      <div id="bookingsListContainer" class="bookings-list"></div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
